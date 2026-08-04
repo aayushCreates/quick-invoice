@@ -1,0 +1,6 @@
+{
+  "name": "QuickStore Invoice & Billing",
+  "description": "Fast billing webapp for store owners to generate PDF invoices and track sales history with optional Google Sheets sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
