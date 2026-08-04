@@ -1,6 +1,6 @@
 import React from 'react';
-import { FileText, BarChart3, Settings, Store, RefreshCw, CheckCircle2 } from 'lucide-react';
-import { StoreSettings } from '../types';
+import { FileText, BarChart3, Settings, Store, RefreshCw } from 'lucide-react';
+import { StoreSettings } from '../../types';
 
 interface HeaderProps {
   activeTab: 'create' | 'history';

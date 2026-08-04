@@ -1,7 +1,7 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { Plus, Trash2, CheckCircle, FileText, Sparkles, AlertCircle, ShoppingBag, CreditCard, Tag, ArrowRight } from 'lucide-react';
-import { Invoice, InvoiceItem, PaymentMethod, StoreSettings } from '../types';
-import { createInvoiceAPI, formatCurrency } from '../utils/storage';
+import React, { useState, useRef } from 'react';
+import { Plus, Trash2, CheckCircle, FileText, Sparkles, AlertCircle, ShoppingBag, Tag, ArrowRight } from 'lucide-react';
+import { Invoice, InvoiceItem, PaymentMethod, StoreSettings } from '../../types';
+import { createInvoiceAPI, formatCurrency } from '../../utils/storage';
 
 interface CreateInvoiceProps {
   settings: StoreSettings;
@@ -283,7 +283,7 @@ export const CreateInvoice: React.FC<CreateInvoiceProps> = ({
                       Item #{index + 1} Description
                     </label>
                     <input
-                      ref={el => (itemInputRefs.current[index] = el)}
+                      ref={el => { itemInputRefs.current[index] = el; }}
                       type="text"
                       placeholder={`Item description #${index + 1}`}
                       value={item.name}

@@ -1,9 +1,10 @@
-import React, { useState, useEffect } from 'react';
-import { Header } from './components/Header';
-import { CreateInvoice } from './components/CreateInvoice';
-import { HistoryStats } from './components/HistoryStats';
-import { InvoicePDFModal } from './components/InvoicePDFModal';
-import { SettingsModal } from './components/SettingsModal';
+import { useState, useEffect } from 'react';
+import { Header } from './components/common/Header';
+import { Footer } from './components/common/Footer';
+import { CreateInvoice } from './components/invoice/CreateInvoice';
+import { HistoryStats } from './components/history/HistoryStats';
+import { InvoicePDFModal } from './components/invoice/InvoicePDFModal';
+import { SettingsModal } from './components/settings/SettingsModal';
 import { Invoice, StoreSettings } from './types';
 import { fetchInvoices, getStoredSettings } from './utils/storage';
 
@@ -84,33 +85,12 @@ export default function App() {
       )}
 
       {/* Footer Branding Bar */}
-      <footer className="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500">
-        <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-2">
-          <p>© {new Date().getFullYear()} {settings.storeName} — Simple Billing Webapp</p>
-          <div className="flex items-center gap-4 text-slate-400">
-            <button
-              onClick={() => setActiveTab('create')}
-              className="hover:text-slate-900 transition-colors"
-            >
-              New Bill
-            </button>
-            <span>•</span>
-            <button
-              onClick={() => setActiveTab('history')}
-              className="hover:text-slate-900 transition-colors"
-            >
-              Sales History
-            </button>
-            <span>•</span>
-            <button
-              onClick={() => setIsSettingsOpen(true)}
-              className="hover:text-slate-900 transition-colors"
-            >
-              Google Sheet Config
-            </button>
-          </div>
-        </div>
-      </footer>
+      <Footer
+        settings={settings}
+        onNavigateToCreate={() => setActiveTab('create')}
+        onNavigateToHistory={() => setActiveTab('history')}
+        onOpenSettings={() => setIsSettingsOpen(true)}
+      />
 
     </div>
   );

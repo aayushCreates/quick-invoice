@@ -1,8 +1,8 @@
 import React, { useState, useMemo } from 'react';
-import { Search, Filter, RefreshCw, Calendar, TrendingUp, FileText, Download, Printer, Eye, DollarSign, CreditCard, ChevronUp, ChevronDown, CheckCircle2, AlertCircle } from 'lucide-react';
+import { Search, RefreshCw, Calendar, TrendingUp, FileText, Eye, DollarSign, CreditCard, ChevronUp, ChevronDown } from 'lucide-react';
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts';
-import { Invoice, PaymentMethod, StatsSummary, StoreSettings } from '../types';
-import { calculateStats, formatCurrency } from '../utils/storage';
+import { Invoice, StoreSettings } from '../../types';
+import { calculateStats, formatCurrency } from '../../utils/storage';
 
 interface HistoryStatsProps {
   invoices: Invoice[];

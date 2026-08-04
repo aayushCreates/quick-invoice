@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { Download, Printer, X, Check, Store, Phone, MapPin, Calendar, Clock, CreditCard, ShieldCheck } from 'lucide-react';
-import { Invoice, StoreSettings } from '../types';
-import { downloadInvoicePDF, printInvoiceDirectly } from '../utils/pdfGenerator';
-import { formatCurrency } from '../utils/storage';
+import { Invoice, StoreSettings } from '../../types';
+import { downloadInvoicePDF, printInvoiceDirectly } from '../../utils/pdfGenerator';
+import { formatCurrency } from '../../utils/storage';
 
 interface InvoicePDFModalProps {
   invoice: Invoice | null;

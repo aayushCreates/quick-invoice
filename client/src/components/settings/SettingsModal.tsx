@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { X, Save, FileSpreadsheet, CheckCircle, AlertCircle, RefreshCw, Key, ShieldCheck, Download, Upload } from 'lucide-react';
-import { StoreSettings, Invoice } from '../types';
-import { saveStoredSettings } from '../utils/storage';
+import { X, Save, FileSpreadsheet, CheckCircle, AlertCircle, RefreshCw, ShieldCheck, Download } from 'lucide-react';
+import { StoreSettings, Invoice } from '../../types';
+import { saveStoredSettings } from '../../utils/storage';
+import { getApiUrl } from '../../utils/api';
 
 interface SettingsModalProps {
   settings: StoreSettings;
@@ -43,7 +44,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
     setSheetTestResult(null);
 
     try {
-      const res = await fetch('/api/sheets/test', {
+      const res = await fetch(getApiUrl('/api/sheets/test'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ spreadsheetId: formData.spreadsheetId }),
@@ -66,7 +67,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
     setSyncAllResult(null);
 
     try {
-      const res = await fetch('/api/sheets/sync-all', {
+      const res = await fetch(getApiUrl('/api/sheets/sync-all'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ spreadsheetId: formData.spreadsheetId }),

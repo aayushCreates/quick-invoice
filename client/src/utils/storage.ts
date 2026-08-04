@@ -1,5 +1,6 @@
 import { Invoice, PaymentMethod, StatsSummary, StoreSettings } from '../types';
 import { DEFAULT_STORE_SETTINGS, SAMPLE_INVOICES } from '../data/sampleData';
+import { getApiUrl } from './api';
 
 const STORAGE_KEY_INVOICES = 'quickstore_invoices_v1';
 const STORAGE_KEY_SETTINGS = 'quickstore_settings_v1';
@@ -25,7 +26,7 @@ export const saveStoredSettings = (settings: StoreSettings): void => {
 export const fetchInvoices = async (): Promise<Invoice[]> => {
   // First try server API route
   try {
-    const res = await fetch('/api/invoices');
+    const res = await fetch(getApiUrl('/api/invoices'));
     if (res.ok) {
       const data = await res.json();
       if (Array.isArray(data) && data.length > 0) {
@@ -81,7 +82,7 @@ export const createInvoiceAPI = async (invoice: Omit<Invoice, 'id' | 'invoiceNo'
 
   // Attempt to call Express API endpoint to save & sync
   try {
-    const res = await fetch('/api/invoices', {
+    const res = await fetch(getApiUrl('/api/invoices'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(newInvoice),
